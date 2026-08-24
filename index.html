@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IronVault Fitness — a premium fictional fitness club website demo.">
+  <title>IronVault Fitness | Train Beyond Limits</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#08090a;
+      --panel:#111315;
+      --panel2:#17191c;
+      --text:#f5f5f5;
+      --muted:#a5a8ad;
+      --line:rgba(255,255,255,.10);
+      --accent:#c8ff2e;
+      --accent2:#e5ff9a;
+      --max:1240px;
+      --radius:22px;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    img{display:block;width:100%;object-fit:cover}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(92%,var(--max));margin:auto}
+
+    /* NAV */
+    .nav{
+      position:fixed;top:0;left:0;width:100%;z-index:1000;
+      background:rgba(8,9,10,.72);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .nav-inner{
+      height:78px;display:flex;align-items:center;justify-content:space-between;
+    }
+    .logo{
+      display:flex;align-items:center;gap:10px;font-weight:900;
+      letter-spacing:-.5px;font-size:1.15rem;
+    }
+    .logo-mark{
+      width:34px;height:34px;border:2px solid var(--accent);
+      display:grid;place-items:center;transform:skew(-12deg);
+      color:var(--accent);font-weight:900;
+    }
+    .logo span:last-child{font-family:"Barlow Condensed",sans-serif;font-size:1.35rem;letter-spacing:1px}
+    .nav-links{display:flex;align-items:center;gap:30px}
+    .nav-links a{
+      color:#d7d8da;font-size:.82rem;font-weight:700;
+      text-transform:uppercase;letter-spacing:1.1px;
+      transition:.25s;
+    }
+    .nav-links a:hover{color:var(--accent)}
+    .nav-cta{
+      padding:11px 18px;border:1px solid var(--accent);
+      color:var(--accent)!important;border-radius:999px;
+    }
+    .menu-btn{
+      display:none;background:none;border:0;color:white;font-size:1.7rem;cursor:pointer;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;position:relative;display:grid;align-items:end;
+      overflow:hidden;
+      background:#0a0b0c;
+    }
+    .hero::before{
+      content:"";position:absolute;inset:0;
+      background:
+        linear-gradient(90deg,rgba(5,6,7,.93) 0%,rgba(5,6,7,.63) 45%,rgba(5,6,7,.25) 100%),
+        linear-gradient(0deg,rgba(5,6,7,.86) 0%,transparent 45%);
+      z-index:1;
+    }
+    .hero-img{
+      position:absolute;inset:0;height:100%;
+      object-position:center;
+    }
+    .hero-content{
+      position:relative;z-index:2;padding:150px 0 90px;
+      max-width:780px;
+    }
+    .eyebrow{
+      color:var(--accent);font-weight:800;text-transform:uppercase;
+      letter-spacing:3px;font-size:.76rem;margin-bottom:17px;
+    }
+    h1,h2,h3,.display{
+      font-family:"Barlow Condensed",Impact,sans-serif;
+      text-transform:uppercase;
+      line-height:.9;
+    }
+    h1{font-size:clamp(4rem,10vw,8.5rem);letter-spacing:-2px}
+    .hero h1 span{color:var(--accent)}
+    .hero-sub{
+      color:#d1d2d4;max-width:590px;margin:28px 0 34px;font-size:1.02rem;
+    }
+    .actions{display:flex;gap:13px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      padding:14px 23px;border-radius:999px;font-weight:800;
+      font-size:.83rem;text-transform:uppercase;letter-spacing:.8px;
+      transition:.25s;border:1px solid transparent;
+    }
+    .btn-primary{background:var(--accent);color:#0a0b0c}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(200,255,46,.18)}
+    .btn-outline{border-color:rgba(255,255,255,.28);color:white}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+    .hero-stats{
+      position:absolute;right:4%;bottom:70px;z-index:2;
+      display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+      background:var(--line);border:1px solid var(--line);
+    }
+    .hero-stat{padding:18px 23px;background:rgba(10,11,12,.75);min-width:125px}
+    .hero-stat strong{font:800 2rem "Barlow Condensed";display:block}
+    .hero-stat small{color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:1px}
+
+    /* SECTION */
+    section{padding:110px 0}
+    .section-head{
+      display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:48px
+    }
+    .section-head h2{font-size:clamp(3rem,6vw,5.2rem)}
+    .section-head p{max-width:450px;color:var(--muted);font-size:.93rem}
+    .accent-line{width:54px;height:4px;background:var(--accent);margin:18px 0}
+
+    /* ABOUT */
+    .about-grid{
+      display:grid;grid-template-columns:1.08fr .92fr;gap:70px;align-items:center;
+    }
+    .about-copy h2{font-size:clamp(3.2rem,6vw,5.5rem)}
+    .about-copy p{color:var(--muted);max-width:610px;margin:22px 0}
+    .about-img-wrap{position:relative}
+    .about-img{height:570px;border-radius:var(--radius)}
+    .floating-card{
+      position:absolute;left:-35px;bottom:35px;background:var(--accent);
+      color:#0a0b0c;padding:23px 27px;border-radius:16px;
+      box-shadow:0 20px 60px rgba(0,0,0,.4);
+    }
+    .floating-card strong{display:block;font:900 2.7rem "Barlow Condensed";line-height:.8}
+    .floating-card span{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+
+    /* PROGRAMS */
+    .programs{background:#0c0d0f}
+    .program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .program{
+      background:var(--panel);border:1px solid var(--line);overflow:hidden;
+      border-radius:var(--radius);transition:.35s;
+    }
+    .program:hover{transform:translateY(-8px);border-color:rgba(200,255,46,.45)}
+    .program-img{height:310px}
+    .program-body{padding:27px}
+    .program-number{color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:2px}
+    .program h3{font-size:2.4rem;margin:9px 0}
+    .program p{color:var(--muted);font-size:.86rem;margin-bottom:20px}
+    .program-link{font-size:.72rem;text-transform:uppercase;font-weight:800;color:var(--accent);letter-spacing:1px}
+
+    /* TRAINING */
+    .training-grid{
+      display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;
+    }
+    .training-image{height:620px;border-radius:var(--radius)}
+    .training-list{margin-top:30px;border-top:1px solid var(--line)}
+    .training-item{
+      display:flex;align-items:center;gap:20px;padding:20px 0;
+      border-bottom:1px solid var(--line);
+    }
+    .training-item b{
+      font:800 1.5rem "Barlow Condensed";color:var(--accent);min-width:42px
+    }
+    .training-item h3{font-size:1.8rem}
+    .training-item p{color:var(--muted);font-size:.78rem}
+
+    /* GALLERY */
+    .gallery{background:#0c0d0f}
+    .gallery-grid{
+      display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:220px;gap:14px;
+    }
+    .gallery-item{overflow:hidden;border-radius:16px;position:relative}
+    .gallery-item::after{
+      content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.35));
+      opacity:.5;pointer-events:none;
+    }
+    .gallery-item img{height:100%;transition:.6s}
+    .gallery-item:hover img{transform:scale(1.06)}
+    .g1{grid-column:span 5;grid-row:span 2}
+    .g2{grid-column:span 4}
+    .g3{grid-column:span 3}
+    .g4{grid-column:span 3}
+    .g5{grid-column:span 4}
+    .g6{grid-column:span 5}
+
+    /* MEMBERSHIP */
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .plan{
+      background:var(--panel);border:1px solid var(--line);padding:34px;
+      border-radius:var(--radius);position:relative;
+    }
+    .plan.featured{border-color:var(--accent);transform:translateY(-10px)}
+    .popular{
+      position:absolute;top:18px;right:18px;background:var(--accent);
+      color:#0a0b0c;padding:6px 10px;border-radius:999px;
+      font-size:.6rem;font-weight:900;letter-spacing:1px;
+    }
+    .plan h3{font-size:2.6rem}
+    .price{font:900 3.7rem "Barlow Condensed";margin:20px 0 10px}
+    .price small{font:600 .8rem Inter;color:var(--muted)}
+    .plan ul{list-style:none;margin:25px 0 30px}
+    .plan li{padding:9px 0;color:#c6c7ca;font-size:.83rem;border-bottom:1px solid var(--line)}
+    .plan li::before{content:"✓";color:var(--accent);font-weight:900;margin-right:10px}
+
+    /* TESTIMONIALS */
+    .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .quote{
+      background:var(--panel);border:1px solid var(--line);padding:30px;border-radius:var(--radius)
+    }
+    .stars{color:var(--accent);letter-spacing:3px;margin-bottom:20px}
+    .quote p{color:#d5d6d8;font-size:.9rem}
+    .person{margin-top:23px;display:flex;align-items:center;gap:12px}
+    .avatar{width:43px;height:43px;border-radius:50%;object-fit:cover}
+    .person strong{font-size:.78rem;display:block}
+    .person span{color:var(--muted);font-size:.68rem}
+
+    /* CTA */
+    .cta{
+      margin:0 auto 110px;width:min(92%,var(--max));
+      padding:75px 8%;border-radius:30px;position:relative;overflow:hidden;
+      background:#17191c;border:1px solid var(--line);
+    }
+    .cta::before{
+      content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+      right:-130px;top:-170px;background:var(--accent);opacity:.12;filter:blur(2px)
+    }
+    .cta h2{font-size:clamp(3.2rem,7vw,6.5rem);max-width:800px}
+    .cta p{color:var(--muted);max-width:590px;margin:20px 0 28px}
+
+    /* CONTACT */
+    .contact{background:#0c0d0f}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+    .contact h2{font-size:clamp(3.3rem,6vw,5.4rem)}
+    .contact-copy p{color:var(--muted);max-width:530px;margin:20px 0 30px}
+    .contact-info{display:grid;gap:15px}
+    .contact-box{
+      display:flex;gap:15px;align-items:center;padding:17px 18px;
+      border:1px solid var(--line);border-radius:14px;background:var(--panel)
+    }
+    .contact-icon{
+      width:38px;height:38px;border-radius:50%;background:var(--accent);
+      color:#0a0b0c;display:grid;place-items:center;font-weight:900
+    }
+    .contact-box small{display:block;color:var(--muted);font-size:.65rem;text-transform:uppercase}
+    .contact-box strong{font-size:.85rem}
+    .form{display:grid;gap:13px}
+    .form input,.form textarea{
+      width:100%;background:var(--panel);border:1px solid var(--line);
+      border-radius:13px;padding:16px;color:white;outline:none;
+      font:inherit;font-size:.84rem;
+    }
+    .form input:focus,.form textarea:focus{border-color:var(--accent)}
+    .form textarea{min-height:145px;resize:vertical}
+
+    /* FOOTER */
+    footer{padding:55px 0 30px;background:#070809}
+    .footer-top{display:flex;justify-content:space-between;gap:30px;align-items:start;padding-bottom:35px;border-bottom:1px solid var(--line)}
+    .footer-brand p{color:var(--muted);max-width:350px;font-size:.78rem;margin-top:15px}
+    .footer-links{display:flex;gap:25px;flex-wrap:wrap}
+    .footer-links a{font-size:.72rem;color:#c9cacc;text-transform:uppercase;letter-spacing:1px}
+    .footer-bottom{padding-top:25px;display:flex;justify-content:space-between;color:#6e7175;font-size:.68rem}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    /* RESPONSIVE */
+    @media(max-width:950px){
+      .nav-links{
+        position:absolute;top:78px;left:0;width:100%;background:#0a0b0c;
+        flex-direction:column;align-items:stretch;padding:20px;display:none;
+        border-bottom:1px solid var(--line)
+      }
+      .nav-links.open{display:flex}
+      .nav-links a{padding:10px}
+      .menu-btn{display:block}
+      .hero-stats{display:none}
+      .about-grid,.training-grid,.contact-grid{grid-template-columns:1fr;gap:45px}
+      .program-grid,.plans,.testimonial-grid{grid-template-columns:1fr 1fr}
+      .about-img,.training-image{height:480px}
+      .floating-card{left:15px}
+    }
+    @media(max-width:650px){
+      section{padding:78px 0}
+      .nav-inner{height:70px}
+      .nav-links{top:70px}
+      .hero-content{padding:130px 0 70px}
+      h1{font-size:clamp(3.8rem,19vw,6rem)}
+      .section-head{display:block}
+      .section-head p{margin-top:18px}
+      .program-grid,.plans,.testimonial-grid{grid-template-columns:1fr}
+      .plan.featured{transform:none}
+      .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+      .g1,.g2,.g3,.g4,.g5,.g6{grid-column:span 1;grid-row:span 1}
+      .g1{grid-column:span 2}
+      .g6{grid-column:span 2}
+      .about-img,.training-image{height:390px}
+      .footer-top,.footer-bottom{display:block}
+      .footer-links{margin-top:25px}
+      .footer-bottom p+ p{margin-top:8px}
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-mark">I</span>
+        <span>IRONVAULT</span>
+      </a>
+
+      <button class="menu-btn" aria-label="Open menu" id="menuBtn">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#membership">Membership</a>
+        <a href="#contact" class="nav-cta">Join Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <img
+        class="hero-img"
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZ8CswrZAKdMjRirQOqHIvGpr7GPSjr8uISXFNnyScCji7g7hNmmCzxBk&s=10"
+        alt="Modern gym interior">
+      <div class="container hero-content reveal">
+        <div class="eyebrow">Premium Fitness Club • Demo Concept</div>
+        <h1>Train <span>Beyond</span><br>Limits.</h1>
+        <p class="hero-sub">
+          A premium training environment built for people who want more from every session.
+          Strength, conditioning, coaching and community — all under one roof.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#membership">Explore Memberships →</a>
+          <a class="btn btn-outline" href="#programs">View Programs</a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>12K+</strong><small>Sessions</small></div>
+        <div class="hero-stat"><strong>25+</strong><small>Programs</small></div>
+        <div class="hero-stat"><strong>7</strong><small>Days / Week</small></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <div class="eyebrow">Built Different</div>
+          <h2>More Than A<br><span style="color:var(--accent)">Gym.</span></h2>
+          <div class="accent-line"></div>
+          <p>
+            IronVault Fitness is a fictional premium fitness-club concept created as a web-development
+            portfolio demo. The experience focuses on bold visual design, clear calls to action,
+            responsive layouts and a high-conversion membership journey.
+          </p>
+          <p>
+            Whether you're building strength, improving conditioning or simply becoming more consistent,
+            every part of the experience is designed around progress.
+          </p>
+          <a href="#contact" class="btn btn-primary">Start Your Journey</a>
+        </div>
+
+        <div class="about-img-wrap reveal">
+          <img class="about-img"
+            src="https://media.istockphoto.com/id/1277242852/photo/holding-weight-and-sitting.jpg?s=612x612&w=0&k=20&c=3sy-VVhUYjABpNEMI2aoruXQuOVb__-AUR6BzOHoSJg="
+            alt="Fitness training with weights">
+          <div class="floating-card">
+            <strong>01</strong>
+            <span>Progress over perfection</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="programs" id="programs">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">What We Do</div>
+            <h2>Training<br>Programs</h2>
+          </div>
+          <p>Focused programs for strength, conditioning and sustainable performance. Choose a path and make every session count.</p>
+        </div>
+
+        <div class="program-grid">
+          <article class="program reveal">
+            <img class="program-img"
+              src="https://www.apu.apus.edu/images/site/content/apu/personal-training.jpeg"
+              alt="Personal training">
+            <div class="program-body">
+              <span class="program-number">01 / COACHING</span>
+              <h3>Personal Training</h3>
+              <p>One-to-one coaching with structured sessions built around individual goals.</p>
+              <a href="#contact" class="program-link">Explore Program →</a>
+            </div>
+          </article>
+
+          <article class="program reveal">
+            <img class="program-img"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTInoWYwuNS5lcljJFatimSbUolM_vjGhUIP7um77xzYPw6uO0QjsSRMzG0&s=10"
+              alt="Strength training">
+            <div class="program-body">
+              <span class="program-number">02 / STRENGTH</span>
+              <h3>Strength Lab</h3>
+              <p>Build strength with progressive training, disciplined technique and measurable targets.</p>
+              <a href="#contact" class="program-link">Explore Program →</a>
+            </div>
+          </article>
+
+          <article class="program reveal">
+            <img class="program-img"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbxwNYvEAgRgFXTUNsY3xEc9ZzIv9A0QqUUXyKkO7ORJvNfwqE66__jqo&s=10"
+              alt="Fitness equipment">
+            <div class="program-body">
+              <span class="program-number">03 / CONDITIONING</span>
+              <h3>Performance</h3>
+              <p>Conditioning sessions designed to improve work capacity, movement and stamina.</p>
+              <a href="#contact" class="program-link">Explore Program →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINING -->
+    <section>
+      <div class="container training-grid">
+        <div class="reveal">
+          <img class="training-image"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQu5X-e4C7gSvE1QM8gzRf4ruofDqnwMIh_VrvpEtDTTsIqBnf5BzG_2eU&s=10"
+            alt="Strength workout">
+        </div>
+
+        <div class="reveal">
+          <div class="eyebrow">Your Next Level</div>
+          <h2 style="font-size:clamp(3.2rem,6vw,5.4rem)">Built For<br><span style="color:var(--accent)">Results.</span></h2>
+          <div class="accent-line"></div>
+          <p style="color:var(--muted);max-width:570px">
+            Every program has a purpose. Every session has a direction. The demo combines
+            premium visuals with a clear information hierarchy so visitors can understand the offer quickly.
+          </p>
+
+          <div class="training-list">
+            <div class="training-item">
+              <b>01</b>
+              <div><h3>Strength</h3><p>Progressive resistance and compound movements.</p></div>
+            </div>
+            <div class="training-item">
+              <b>02</b>
+              <div><h3>Conditioning</h3><p>Smart cardio and work-capacity sessions.</p></div>
+            </div>
+            <div class="training-item">
+              <b>03</b>
+              <div><h3>Mobility</h3><p>Move better and train with confidence.</p></div>
+            </div>
+            <div class="training-item">
+              <b>04</b>
+              <div><h3>Coaching</h3><p>Clear guidance, structure and accountability.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Inside IronVault</div>
+            <h2>Train. Sweat.<br>Repeat.</h2>
+          </div>
+          <p>Visual gallery for the fictional demo brand. Replace these images with properly licensed client assets before a real commercial launch.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item g1 reveal">
+            <img src="https://hips.hearstapps.com/hmg-prod/images/treadmill-testing-0367-1578930314.jpg?crop=0.889xw:1xh;center,top&resize=1200:*" alt="Treadmill training">
+          </div>
+          <div class="gallery-item g2 reveal">
+            <img src="https://images.unsplash.com/photo-1659614871014-50243eb3579a?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE1fHx8ZW58MHx8fHx8" alt="Gym workout">
+          </div>
+          <div class="gallery-item g3 reveal">
+            <img src="https://www.eatthis.com/wp-content/uploads/sites/4/2023/09/woman-treadmill-sprints.jpeg?quality=82&strip=1" alt="Cardio training">
+          </div>
+          <div class="gallery-item g4 reveal">
+            <img src="https://assets.gqindia.com/photos/6901d75412ed49c7aea3ce5c/16:9/w_2560%2Cc_limit/work.jpg" alt="Workout session">
+          </div>
+          <div class="gallery-item g5 reveal">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVJPQnzbERLoZN2ge1BHa8RX0ZjtxuC0oZvGFiL4uwCm6cu9v-vAh-aLDl&s=10" alt="Fitness training">
+          </div>
+          <div class="gallery-item g6 reveal">
+            <img src="https://framerusercontent.com/images/ArQebqcznrWYLNYWH140rMAag.jpeg?width=1500&height=1080" alt="Modern fitness workout">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERSHIP -->
+    <section id="membership">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Membership</div>
+            <h2>Choose Your<br>Level.</h2>
+          </div>
+          <p>Fictional pricing for the portfolio demo. Swap the numbers and features for the real client's offer.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan reveal">
+            <h3>Essential</h3>
+            <div class="price">$29 <small>/ month</small></div>
+            <p style="color:var(--muted);font-size:.78rem">Everything you need to stay consistent.</p>
+            <ul>
+              <li>Full gym access</li>
+              <li>Locker access</li>
+              <li>Standard equipment</li>
+              <li>Fitness floor support</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Choose Plan</a>
+          </article>
+
+          <article class="plan featured reveal">
+            <span class="popular">MOST POPULAR</span>
+            <h3>Performance</h3>
+            <div class="price">$59 <small>/ month</small></div>
+            <p style="color:var(--muted);font-size:.78rem">For members who want more structure.</p>
+            <ul>
+              <li>Everything in Essential</li>
+              <li>Group training access</li>
+              <li>Monthly progress review</li>
+              <li>Recovery area access</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Choose Plan</a>
+          </article>
+
+          <article class="plan reveal">
+            <h3>Elite</h3>
+            <div class="price">$99 <small>/ month</small></div>
+            <p style="color:var(--muted);font-size:.78rem">A premium coaching experience.</p>
+            <ul>
+              <li>Everything in Performance</li>
+              <li>Personal coaching</li>
+              <li>Custom training plan</li>
+              <li>Priority booking</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Choose Plan</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section style="padding-top:20px">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Community</div>
+            <h2>What Members<br>Say.</h2>
+          </div>
+          <p>Sample testimonial cards for the fictional demo. Replace with verified client testimonials for a real business.</p>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>“The atmosphere, structure and coaching make every session feel purposeful. I finally enjoy staying consistent.”</p>
+            <div class="person">
+              <img class="avatar" src="https://www.apu.apus.edu/images/site/content/apu/personal-training.jpeg" alt="">
+              <div><strong>Alex Morgan</strong><span>Demo Member</span></div>
+            </div>
+          </article>
+
+          <article class="quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>“A clean, focused environment with everything I need. The training programs are easy to understand and follow.”</p>
+            <div class="person">
+              <img class="avatar" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTInoWYwuNS5lcljJFatimSbUolM_vjGhUIP7um77xzYPw6uO0QjsSRMzG0&s=10" alt="">
+              <div><strong>Jordan Lee</strong><span>Demo Member</span></div>
+            </div>
+          </article>
+
+          <article class="quote reveal">
+            <div class="stars">★★★★★</div>
+            <p>“The best part is the balance between serious training and a welcoming community. It feels premium without being intimidating.”</p>
+            <div class="person">
+              <img class="avatar" src="https://images.unsplash.com/photo-1659614871014-50243eb3579a?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE1fHx8ZW58MHx8fHx8" alt="">
+              <div><strong>Sam Carter</strong><span>Demo Member</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta reveal">
+      <div class="eyebrow">Ready When You Are</div>
+      <h2>Make Your Next<br>Session Count.</h2>
+      <p>Join the fictional IronVault Fitness experience and build a stronger, more consistent version of yourself.</p>
+      <a class="btn btn-primary" href="#contact">Claim Your Spot →</a>
+    </div>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <div class="eyebrow">Get In Touch</div>
+          <h2>LET'S BUILD<br><span style="color:var(--accent)">MOMENTUM.</span></h2>
+          <div class="accent-line"></div>
+          <p>Questions about membership, coaching or programs? Send a message and the IronVault team will get back to you.</p>
+
+          <div class="contact-info">
+            <div class="contact-box">
+              <div class="contact-icon">✉</div>
+              <div><small>Email</small><strong>hello@ironvault.demo</strong></div>
+            </div>
+            <div class="contact-box">
+              <div class="contact-icon">☎</div>
+              <div><small>Phone</small><strong>+1 000 000 0000</strong></div>
+            </div>
+            <div class="contact-box">
+              <div class="contact-icon">⌖</div>
+              <div><small>Location</small><strong>Demo Fitness District</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <form class="form reveal" id="contactForm">
+          <input type="text" placeholder="Your name" required>
+          <input type="email" placeholder="Email address" required>
+          <input type="text" placeholder="What are you interested in?">
+          <textarea placeholder="Tell us how we can help..."></textarea>
+          <button class="btn btn-primary" type="submit">Send Message →</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <span class="logo-mark">I</span>
+            <span>IRONVAULT</span>
+          </a>
+          <p>Premium fitness website demo created as a frontend development portfolio project.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#programs">Programs</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#membership">Membership</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> IronVault Fitness — Fictional Demo.</p>
+        <p>Built for portfolio presentation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, {threshold: 0.12});
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Demo form submitted! Connect this form to a backend or form service for a real project.");
+    });
+  </script>
+
+</body>
+</html>
